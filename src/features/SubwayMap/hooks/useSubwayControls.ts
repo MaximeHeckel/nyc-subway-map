@@ -81,7 +81,7 @@ const controlConfig = {
     crt: DEFAULT_OPTIONS.crt,
     crtStrength: [DEFAULT_OPTIONS.crtIntensity, 0, 1.5, 0.05],
   },
-  trains: "Waiting…",
+  trains: { type: "text", default: "Waiting…", placeholder: "Train count" },
 } satisfies DialConfig;
 
 export function useSubwayControls() {

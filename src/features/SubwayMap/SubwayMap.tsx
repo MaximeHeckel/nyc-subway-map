@@ -3,9 +3,12 @@ import { DialRoot } from "dialkit";
 import { useSubwayControls } from "./hooks/useSubwayControls";
 import { useSubwayRenderer } from "./hooks/useSubwayRenderer";
 import { useRealtimeTrains } from "./hooks/useRealtimeTrains";
+import { useTrainCountReadout } from "./hooks/useTrainCountReadout";
 import styles from "./SubwayMap.module.css";
 
 export default function SubwayMap() {
+  useTrainCountReadout();
+
   const { controls, setControls } = useSubwayControls();
   const { canvasRef, receiveSnapshot } = useSubwayRenderer(
     controls,

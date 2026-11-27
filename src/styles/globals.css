@@ -33,3 +33,18 @@ a {
 .dialkit-versions-host {
   display: none;
 }
+
+/* Present the live train count as status text, rather than another control. */
+.dialkit-text-control:has([placeholder="Train count"]) {
+  padding-inline: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.dialkit-text-control:has([placeholder="Train count"]) .dialkit-text-label,
+.dialkit-text-input[placeholder="Train count"] {
+  color: var(--dial-text-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: default;
+}

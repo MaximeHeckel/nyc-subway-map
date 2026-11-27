@@ -31,22 +31,32 @@ export function createSubwayRenderer(
   const bloom = createBloom();
   const asciiBackdrop = createAsciiBackdrop();
 
+  let resizePending = true;
   let time = 0;
   let liveSnapshot: Partial<RealtimeSnapshot> = {};
   let liveReceivedAt = 0;
+
+  function requestResize() {
+    resizePending = true;
+    scheduler.requestRender();
+  }
 
   function resize() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     const dpr = pixelRatio();
 
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    const pixelWidth = Math.round(width * dpr);
+    const pixelHeight = Math.round(height * dpr);
+
+    // Assigning either dimension clears the canvas, even if it is unchanged.
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     camera.fit(width, height, model.routes);
     crtSurface.resize(width, height);
-    scheduler.requestRender();
+    resizePending = false;
   }
 
   function drawTrainGlyph(
@@ -175,6 +185,13 @@ export function createSubwayRenderer(
   }
 
   const scheduler = createFrameScheduler((delta) => {
+    // Resize and repaint together so the browser never presents a cleared frame.
+    if (resizePending) {
+      if (canvas.clientWidth <= 0 || canvas.clientHeight <= 0) return;
+
+      resize();
+    }
+
     if (options.playing) {
       time += delta;
 
@@ -193,9 +210,9 @@ export function createSubwayRenderer(
     onZoomChange,
   );
 
-  const observer = new ResizeObserver(resize);
+  const observer = new ResizeObserver(requestResize);
   observer.observe(canvas);
-  resize();
+  camera.fit(canvas.clientWidth, canvas.clientHeight, model.routes);
   camera.setZoom(options.zoom);
   scheduler.setAnimating(options.playing);
   scheduler.requestRender();
@@ -210,7 +227,7 @@ export function createSubwayRenderer(
       model.setLayout(options.layout, options.routes);
 
       if (layoutChanged) {
-        resize();
+        requestResize();
       }
 
       if (
