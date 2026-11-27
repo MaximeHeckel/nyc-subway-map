@@ -71,7 +71,7 @@ export function createAsciiBackdrop() {
         brush.textAlign = "center";
         brush.textBaseline = "middle";
         brush.font = glyphFont(scale * zoom * FONT_SCALE);
-        brush.fillStyle = visualStyle === "tiles" ? "#477a9b" : "#829094";
+        brush.fillStyle = visualStyle === "tiles" ? "#485967" : "#747474";
 
         const pitch = cellSize * scale * zoom;
 

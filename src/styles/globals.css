@@ -2,7 +2,7 @@
   color-scheme: dark;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: #d3d9d7;
-  background: #080a0b;
+  background: #0a0a0a;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -26,4 +26,10 @@ select {
 }
 a {
   color: inherit;
+}
+
+/* DialKit has no option to hide its copy and saved-version UI. */
+.dialkit-panel-toolbar,
+.dialkit-versions-host {
+  display: none;
 }

@@ -98,7 +98,7 @@ export function createSubwayRenderer(
     ctx.save();
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
-    ctx.fillStyle = options.visualStyle === "tiles" ? "#061422" : "#080a0b";
+    ctx.fillStyle = options.visualStyle === "tiles" ? "#0a0e13" : "#0a0a0a";
     ctx.fillRect(0, 0, width, height);
 
     asciiBackdrop.draw(ctx, {
