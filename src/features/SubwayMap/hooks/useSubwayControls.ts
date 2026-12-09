@@ -34,12 +34,12 @@ const controlConfig = {
     default: DEFAULT_VISUAL_PRESET,
     options: PRESET_OPTIONS,
   },
-  resetPreset: { type: "action", label: "Reset preset" },
   data: {
     type: "select",
     default: DEFAULT_OPTIONS.dataMode,
     options: [
       { label: "Live MTA", value: "live" },
+      { label: "Past day", value: "past" },
       { label: "Simulation", value: "simulation" },
     ],
   },
@@ -93,12 +93,6 @@ export function useSubwayControls() {
       onAction(action) {
         if (action === "routes.allServices") {
           setValues({ routes: routeControls });
-        } else if (action === "resetPreset") {
-          setValues({
-            style: getPresetControlValues(
-              values.preset === "preset1" ? "preset1" : "preset2",
-            ),
-          });
         }
       },
     },
@@ -118,7 +112,12 @@ export function useSubwayControls() {
 
   const controls = useMemo<SubwayOptions>(
     () => ({
-      dataMode: values.data === "simulation" ? "simulation" : "live",
+      dataMode:
+        values.data === "past"
+          ? "past"
+          : values.data === "simulation"
+            ? "simulation"
+            : "live",
       layout: values.layout === "geographic" ? "geographic" : "orthogonal",
       visualStyle: values.style.visualStyle === "tiles" ? "tiles" : "ascii",
       routes: routeOrder.filter(

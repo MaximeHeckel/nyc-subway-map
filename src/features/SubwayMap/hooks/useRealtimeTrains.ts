@@ -38,10 +38,7 @@ export function useRealtimeTrains(
         if (!Array.isArray(snapshot.trains) || !snapshot.serverTime)
           throw Error("Invalid feed response");
         const coverage = receiveRef.current(snapshot);
-        const unmapped = coverage?.unmapped || 0;
-        setTrainCount(
-          `${coverage?.mapped || 0}${unmapped ? ` (${unmapped} off-map)` : ""}`,
-        );
+        setTrainCount(String(coverage?.mapped ?? 0));
       } catch {
         if (!disposed) {
           setTrainCount("Last known · expires after 2m");

@@ -1,0 +1,45 @@
+.root {
+  padding: 12px 0;
+  color: var(--dial-text-label);
+  font: 12px/1.5 var(--dial-font, sans-serif);
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.timeSlider {
+  position: relative;
+  margin-bottom: 12px;
+}
+.timeSlider :global(.dialkit-slider-value) {
+  visibility: hidden;
+  min-width: 100px;
+  pointer-events: none;
+}
+.timeValue {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.root button {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--dial-surface);
+  color: var(--dial-text-label);
+  font: inherit;
+  cursor: pointer;
+}
+.root button:hover {
+  filter: brightness(1.2);
+}
+.footer a {
+  color: var(--dial-text-tertiary);
+  text-decoration: none;
+}

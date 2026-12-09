@@ -23,3 +23,5 @@ export const TRACK_OPACITY = 0.35;
 export const MAX_FRAME_DELTA = 0.08;
 export const POLL_INTERVAL_MS = 15_000;
 export const REQUEST_TIMEOUT_MS = 12_000;
+
+export const REPLAY_SPEED = 200;

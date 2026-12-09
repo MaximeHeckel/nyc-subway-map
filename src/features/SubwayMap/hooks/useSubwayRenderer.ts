@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { RealtimeSnapshot } from "@/types/transit";
+import type { LiveTrain, RealtimeSnapshot } from "@/types/transit";
 import type { SubwayOptions } from "../types";
 import {
   createSubwayRenderer,
@@ -13,6 +13,9 @@ export function useSubwayRenderer(
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<SubwayRenderer | null>(null);
   const snapshotRef = useRef<RealtimeSnapshot | null>(null);
+  const replayRef = useRef<{ trains: LiveTrain[]; timestamp: number } | null>(
+    null,
+  );
   const controlsRef = useRef(controls);
   const setControlsRef = useRef(setControls);
   controlsRef.current = controls;
@@ -40,7 +43,12 @@ export function useSubwayRenderer(
     );
     rendererRef.current = renderer;
 
-    if (snapshotRef.current) {
+    if (options.dataMode === "past" && replayRef.current) {
+      renderer.setReplayFrame(
+        replayRef.current.trains,
+        replayRef.current.timestamp,
+      );
+    } else if (options.dataMode === "live" && snapshotRef.current) {
       renderer.setLiveData(snapshotRef.current);
     }
 
@@ -60,5 +68,10 @@ export function useSubwayRenderer(
     return rendererRef.current?.setLiveData(snapshot);
   }
 
-  return { canvasRef, receiveSnapshot };
+  function receiveReplayFrame(trains: LiveTrain[], timestamp: number) {
+    replayRef.current = { trains, timestamp };
+    return rendererRef.current?.setReplayFrame(trains, timestamp);
+  }
+
+  return { canvasRef, receiveSnapshot, receiveReplayFrame };
 }

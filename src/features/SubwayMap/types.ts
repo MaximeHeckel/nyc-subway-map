@@ -1,7 +1,7 @@
 import type { LiveTrain, RoutePath, Point } from "@/types/transit";
 
 export interface SubwayOptions {
-  dataMode: "live" | "simulation";
+  dataMode: "live" | "past" | "simulation";
   layout: "orthogonal" | "geographic";
   visualStyle: "ascii" | "tiles";
   routes: readonly string[];

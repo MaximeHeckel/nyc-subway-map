@@ -35,6 +35,7 @@ export function createSubwayRenderer(
   let time = 0;
   let liveSnapshot: Partial<RealtimeSnapshot> = {};
   let liveReceivedAt = 0;
+  let replayTime = 0;
 
   function requestResize() {
     resizePending = true;
@@ -146,11 +147,13 @@ export function createSubwayRenderer(
     }
 
     // Real trains use station updates and bounded arrival-time interpolation.
-    const live = options.dataMode === "live";
+    const live = options.dataMode !== "simulation";
 
     const now =
-      (liveSnapshot.serverTime || Date.now() / 1000) +
-      (performance.now() - liveReceivedAt) / 1000;
+      options.dataMode === "past"
+        ? replayTime
+        : (liveSnapshot.serverTime || Date.now() / 1000) +
+          (performance.now() - liveReceivedAt) / 1000;
 
     for (const route of model.activeRoutes) {
       const trains = live ? route.liveTrains : route.trains;
@@ -221,7 +224,11 @@ export function createSubwayRenderer(
     setOptions(next: Partial<SubwayOptions>) {
       const layoutChanged =
         next.layout !== undefined && next.layout !== options.layout;
+      const modeChanged =
+        next.dataMode !== undefined && next.dataMode !== options.dataMode;
       Object.assign(options, next);
+
+      if (modeChanged) model.setLiveTrains([]);
 
       // Build character paths and remap trains before any resize can draw.
       model.setLayout(options.layout, options.routes);
@@ -239,6 +246,15 @@ export function createSubwayRenderer(
 
       scheduler.setAnimating(options.playing);
       scheduler.requestRender();
+    },
+    setReplayFrame(
+      trains: import("@/types/transit").LiveTrain[],
+      timestamp: number,
+    ) {
+      replayTime = timestamp;
+      const coverage = model.setLiveTrains(trains);
+      scheduler.requestRender();
+      return coverage;
     },
     setLiveData(snapshot: RealtimeSnapshot) {
       liveSnapshot = snapshot;
